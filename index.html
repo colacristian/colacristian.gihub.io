@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cristian Cola</title>
+<meta name="description" content="Cristian Cola — engineering leader working where knowledge graphs meet language models. Senior Director of Product Development at VeracityID.">
+<meta name="author" content="Cristian Cola">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Cristian Cola">
+<meta property="og:description" content="Engineering leader working where knowledge graphs meet language models.">
+<meta property="og:url" content="https://colacristian.github.io/">
+<meta name="theme-color" content="#131a21">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23131a21'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23d98f4a' text-anchor='middle'%3E%3E%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#131a21;
+    --bg-raised:#19222b;
+    --line:#26333f;
+    --line-soft:#1e2831;
+    --fg:#dfe6ec;
+    --dim:#8296a6;
+    --dimmer:#5d7080;
+    --amber:#d98f4a;
+    --cyan:#6fb3c4;
+    --ink:#0d1318;
+
+    --step--1:0.8125rem;
+    --step-0:0.9375rem;
+    --step-1:1.0625rem;
+    --step-2:1.375rem;
+    --step-3:clamp(2.1rem,7vw,3.4rem);
+
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+    --prose:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+
+  html{-webkit-text-size-adjust:100%}
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--fg);
+    font-family:var(--mono);
+    font-size:var(--step-0);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* faint horizontal texture, like a phosphor screen — very low contrast */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background:repeating-linear-gradient(
+      to bottom,
+      rgba(255,255,255,0.014) 0 1px,
+      transparent 1px 3px
+    );
+    z-index:1;
+  }
+
+  .wrap{
+    position:relative;
+    z-index:2;
+    max-width:56rem;
+    margin:0 auto;
+    padding:clamp(2rem,6vw,4.5rem) clamp(1.15rem,5vw,2.5rem) 5rem;
+  }
+
+  a{color:var(--cyan);text-decoration:none;border-bottom:1px solid rgba(111,179,196,.32)}
+  a:hover{border-bottom-color:var(--cyan)}
+  a:focus-visible{
+    outline:2px solid var(--amber);
+    outline-offset:3px;
+    border-radius:2px;
+    border-bottom-color:transparent;
+  }
+
+  /* ---------- terminal transcript ---------- */
+  .cmd{
+    display:block;
+    font-weight:500;
+    font-size:var(--step-0);
+    margin:0;
+    color:var(--fg);
+    overflow-wrap:anywhere;
+  }
+  .cmd .sigil{color:var(--amber);font-weight:700;margin-right:.6ch}
+  .cmd .host{color:var(--dimmer);margin-right:.6ch}
+
+  .out{
+    border-left:1px solid var(--line-soft);
+    margin:.85rem 0 0;
+    padding:0 0 0 clamp(.9rem,3vw,1.6rem);
+  }
+
+  section{margin-top:clamp(3rem,8vw,4.75rem)}
+
+  p{margin:0 0 1rem}
+  p:last-child{margin-bottom:0}
+
+  .prose{
+    font-family:var(--prose);
+    color:#cbd6de;
+    max-width:64ch;
+  }
+  .prose strong{color:var(--fg);font-weight:500}
+
+  /* ---------- hero ---------- */
+  header{padding-top:.5rem}
+
+  .name{
+    font-size:var(--step-3);
+    font-weight:700;
+    letter-spacing:-.035em;
+    line-height:1.02;
+    margin:1.4rem 0 0;
+    text-wrap:balance;
+  }
+  .name .dot{color:var(--amber)}
+
+  .role{
+    margin:.85rem 0 0;
+    color:var(--dim);
+    font-size:var(--step-1);
+    max-width:40ch;
+    text-wrap:balance;
+  }
+  .role em{color:var(--fg);font-style:normal}
+
+  .meta{
+    margin:1.35rem 0 0;
+    color:var(--dimmer);
+    font-size:var(--step--1);
+    letter-spacing:.02em;
+  }
+
+  .links{
+    display:flex;
+    flex-wrap:wrap;
+    gap:.5rem .55rem;
+    margin:1.6rem 0 0;
+    padding:0;
+    list-style:none;
+    font-size:var(--step--1);
+  }
+  .links a{
+    display:inline-block;
+    padding:.42rem .8rem;
+    border:1px solid var(--line);
+    border-radius:2px;
+    background:var(--bg-raised);
+    color:var(--fg);
+    letter-spacing:.01em;
+  }
+  .links a::before{content:"→ ";color:var(--amber)}
+  .links a:hover{border-color:var(--cyan);color:var(--cyan)}
+  .links a:hover::before{color:var(--cyan)}
+  .links a:focus-visible{border-color:transparent}
+
+  .cursor{
+    display:inline-block;
+    width:.62ch;
+    height:1.05em;
+    margin-left:.15ch;
+    background:var(--amber);
+    vertical-align:-.16em;
+    animation:blink 1.15s step-end infinite;
+  }
+  @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+
+
+  code{
+    font-family:var(--mono);
+    font-size:.92em;
+    color:var(--amber);
+    background:rgba(217,143,74,.08);
+    border:1px solid rgba(217,143,74,.18);
+    border-radius:2px;
+    padding:.03em .35em;
+  }
+
+  /* ---------- work ---------- */
+  .work{display:grid;gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);border-radius:3px;overflow:hidden}
+  article{background:var(--bg);padding:clamp(1.15rem,3.5vw,1.6rem)}
+
+  .work-head{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    gap:.35rem .9rem;
+    margin:0 0 .7rem;
+  }
+  h3{
+    margin:0;
+    font-size:var(--step-1);
+    font-weight:700;
+    letter-spacing:-.01em;
+    color:var(--fg);
+  }
+  .when{
+    color:var(--dimmer);
+    font-size:var(--step--1);
+    letter-spacing:.02em;
+    margin-left:auto;
+    white-space:nowrap;
+  }
+  .status{
+    color:var(--amber);
+    font-size:var(--step--1);
+    border:1px solid rgba(217,143,74,.34);
+    border-radius:2px;
+    padding:.05rem .45rem;
+    letter-spacing:.02em;
+  }
+
+  .tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:.3rem .5rem;
+    margin:.95rem 0 0;
+    padding:0;
+    list-style:none;
+    font-size:var(--step--1);
+    color:var(--dim);
+  }
+  .tags li{white-space:nowrap}
+  .tags li::before{content:"·";color:var(--dimmer);margin-right:.5ch}
+  .tags li:first-child::before{content:"";margin:0}
+
+  /* ---------- history ---------- */
+  .history{
+    margin:0;
+    font-size:var(--step-0);
+    font-variant-numeric:tabular-nums;
+  }
+  .history div{
+    display:flex;
+    flex-wrap:wrap;
+    gap:.2rem 1.2rem;
+    padding:.5rem 0;
+    border-bottom:1px dotted var(--line-soft);
+  }
+  .history div:last-child{border-bottom:0}
+  .history dt{
+    flex:none;
+    width:7.5rem;
+    color:var(--amber);
+    letter-spacing:.01em;
+  }
+  .history dd{margin:0;color:#cbd6de}
+  .history dd span{color:var(--dimmer)}
+
+  footer{
+    margin-top:clamp(3.5rem,9vw,5.5rem);
+    padding-top:1.6rem;
+    border-top:1px solid var(--line-soft);
+    color:var(--dimmer);
+    font-size:var(--step--1);
+    display:flex;
+    flex-wrap:wrap;
+    gap:.6rem 1.5rem;
+    align-items:baseline;
+  }
+  footer .sigil{color:var(--amber)}
+
+  @media (max-width:34rem){
+    .when{margin-left:0;flex-basis:100%}
+    .history dt{width:6.5rem}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .cursor{animation:none}
+    *{transition:none!important}
+  }
+
+  a,.links a{transition:color .14s ease,border-color .14s ease}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="cmd"><span class="sigil">&gt;</span><span class="host">cristian@baiamare</span><span>whoami</span></p>
+    <div class="out">
+      <h1 class="name">Cristian Cola<span class="dot">.</span></h1>
+      <p class="role">Engineering leader working where <em>knowledge graphs</em> meet <em>language models</em>.</p>
+      <p class="meta">Baia Mare, Romania &nbsp;·&nbsp; Senior Director, Product Development — VeracityID<span class="cursor" aria-hidden="true"></span></p>
+      <ul class="links">
+        <li><a href="https://www.linkedin.com/in/colacristian/" rel="me">linkedin</a></li>
+        <li><a href="https://github.com/colacristian" rel="me">github</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section>
+    <p class="cmd"><span class="sigil">&gt;</span><span class="host">cristian@baiamare</span><span>cat about.txt</span></p>
+    <div class="out prose">
+      <p>Twenty years building backend and data platforms; the last decade in insurance fraud detection and identity analytics.</p>
+      <p>At <strong>VeracityID</strong> I lead the European engineering organisation — thirteen people across development, QA, DevOps, data engineering and database administration — and own the architecture of a knowledge-graph and event-driven analytics platform on AWS.</p>
+      <p>Most of my current work sits at one seam: <strong>graphs and language models</strong>. Entity graphs over claims data, GraphRAG retrieval on top of them, and agentic services that hand models real tools rather than just more context. The interesting problems are rarely in the model — they're in what you let it reach, and what you can prove it did.</p>
+      
+    </div>
+  </section>
+
+  <section>
+    <p class="cmd"><span class="sigil">&gt;</span><span class="host">cristian@baiamare</span><span>ls ~/work</span></p>
+    <div class="out">
+      <div class="work">
+
+        <article>
+          <div class="work-head">
+            <h3>Schema-RAG Data Dictionary</h3>
+            <span class="when">Python · Weaviate · MCP</span>
+          </div>
+          <p class="prose">A pipeline that reads a PostgreSQL database and turns it into something a language model can safely use. It introspects the schema, profiles every column, has an LLM describe each table and column, and stores the whole catalogue in Weaviate as a cross-referenced graph of tables, columns, relationships and business terms.</p>
+          <p class="prose">On top of that sits a governed text-to-SQL path: hybrid vector and BM25 retrieval, graph expansion into full table context, token-budgeted rendering, generation with a self-correction loop — then a SQLGlot static gate and an <code>EXPLAIN</code> dry-run before anything touches the database. Read-only by construction. Served through a FastAPI/HTMX dashboard and two MCP servers, with nightly schema-drift sync and Kubernetes manifests.</p>
+          <ul class="tags">
+            <li>Python</li><li>Weaviate</li><li>PostgreSQL</li><li>Bedrock / OpenAI</li><li>MCP</li><li>FastAPI</li><li>SQLGlot</li><li>Kubernetes</li>
+          </ul>
+        </article>
+
+        <article>
+          <div class="work-head">
+            <h3>Fraud &amp; identity analytics platform</h3>
+            <span class="when">VeracityID · 2015 —</span>
+          </div>
+          <p class="prose">A knowledge graph over claims, payments, vehicles and drivers, fed out of PostgreSQL through Kafka. I led the graph layer from DataStax Graph onto AWS Neptune and moved the microservice estate to Kubernetes on EKS. GraphRAG retrieval sits on top, so analysts explore fraud networks by asking, instead of hand-writing traversals.</p>
+          <ul class="tags">
+            <li>Java</li><li>Quarkus</li><li>Neo4j</li><li>AWS Neptune</li><li>Kafka</li><li>Weaviate</li><li>Bedrock</li><li>EKS</li>
+          </ul>
+        </article>
+
+
+        <article>
+          <div class="work-head">
+            <h3>Graph ETL for claims data</h3>
+            <span class="when">VeracityID</span>
+          </div>
+          <p class="prose">The pipeline underneath the entity graph — claims, payments, vehicles and drivers moved out of PostgreSQL into Neo4j over Kafka, with a cron-based orchestrator and enough schema discipline that the graph stays trustworthy.</p>
+          <ul class="tags">
+            <li>Neo4j</li><li>Kafka</li><li>PostgreSQL</li><li>Bash</li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  
+
+  <section>
+    <p class="cmd"><span class="sigil">&gt;</span><span class="host">cristian@baiamare</span><span>history</span></p>
+    <div class="out">
+      <dl class="history">
+        <div><dt>2022 —</dt><dd>Senior Director, Product Development &amp; European Team Leader <span>— VeracityID</span></dd></div>
+        <div><dt>2015 – 2022</dt><dd>Development Manager <span>— VeracityID</span></dd></div>
+        <div><dt>2012 – 2015</dt><dd>Java developer &amp; consultant <span>— freelance</span></dd></div>
+        <div><dt>2010 – 2012</dt><dd>Java developer <span>— I-Net Platform</span></dd></div>
+        <div><dt>2009 – 2010</dt><dd>Team leader <span>— Green Dragon Webservices</span></dd></div>
+        <div><dt>2005 – 2009</dt><dd>PHP / MySQL developer <span>— freelance</span></dd></div>
+        <div><dt>2003 – 2005</dt><dd>Java developer <span>— SoftZone</span></dd></div>
+        <div><dt>2002 – 2003</dt><dd>Web developer <span>— Programming Pool</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <footer>
+    <span><span class="sigil">&gt;</span> Baia Mare, Romania</span>
+    <span><a href="mailto:colacristian@gmail.com">colacristian@gmail.com</a></span>
+    <span><a href="https://www.linkedin.com/in/colacristian/">linkedin</a> · <a href="https://github.com/colacristian">github</a></span>
+  </footer>
+
+</div>
+</body>
+</html>
